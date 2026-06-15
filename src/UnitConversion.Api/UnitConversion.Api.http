@@ -1,0 +1,149 @@
+@hostname     = http://localhost:5125
+@httpsHost    = https://localhost:7151
+@apiKey       = dev-local-key-change-me
+@apiVersion   = 1.0
+
+# Interactive UIs (Development only):
+#   Swagger UI : {{httpsHost}}/swagger
+#   Scalar UI  : {{httpsHost}}/scalar/v1
+#   OpenAPI doc: {{httpsHost}}/openapi/v1.json
+# In Swagger UI click "Authorize" and paste the API key value above.
+
+### Health check - liveness probe shortcut (public, no API key required)
+GET {{hostname}}/health
+
+###
+
+### Health check - readiness (runs the conversion-registry check)
+GET {{hostname}}/health/ready
+
+###
+
+### Health check - liveness only
+GET {{hostname}}/health/live
+
+###
+
+### Health check over HTTPS (verifies HSTS + redirect when launched with https profile)
+GET {{httpsHost}}/health
+
+###
+
+### Convert a value from one unit to another (Celsius -> Fahrenheit)
+POST {{hostname}}/api/v1/conversions/convert
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "value": 100,
+  "fromUnit": "c",
+  "toUnit": "f"
+}
+
+###
+
+### Length conversion (kilometres -> miles)
+POST {{hostname}}/api/v1/conversions/convert
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "value": 1,
+  "fromUnit": "km",
+  "toUnit": "mi"
+}
+
+###
+
+### Mass conversion (kilograms -> pounds)
+POST {{hostname}}/api/v1/conversions/convert
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "value": 10,
+  "fromUnit": "kg",
+  "toUnit": "lb"
+}
+
+###
+
+### Volume conversion (litres -> US gallons)
+POST {{hostname}}/api/v1/conversions/convert
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "value": 20,
+  "fromUnit": "l",
+  "toUnit": "galus"
+}
+
+###
+
+### Time conversion (hours -> seconds)
+POST {{hostname}}/api/v1/conversions/convert
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "value": 2,
+  "fromUnit": "h",
+  "toUnit": "s"
+}
+
+###
+
+### List all categories
+GET {{hostname}}/api/v1/conversions/categories
+X-Api-Key: {{apiKey}}
+
+###
+
+### List units for a category
+GET {{hostname}}/api/v1/conversions/units?category=length
+X-Api-Key: {{apiKey}}
+
+###
+
+### Resolve API version via header instead of URL segment
+GET {{hostname}}/api/v1/conversions/categories
+X-Api-Key: {{apiKey}}
+X-Api-Version: {{apiVersion}}
+
+###
+
+### Negative test - missing API key should return 401 Unauthorized
+GET {{hostname}}/api/v1/conversions/categories
+
+###
+
+### Negative test - invalid API key should return 401 Unauthorized
+GET {{hostname}}/api/v1/conversions/categories
+X-Api-Key: not-a-real-key
+
+###
+
+### Negative test - validation error (empty FromUnit) should return 400 ProblemDetails
+POST {{hostname}}/api/v1/conversions/convert
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "value": 1,
+  "fromUnit": "",
+  "toUnit": "f"
+}
+
+###
+
+### Negative test - unsupported unit code should return 400 ProblemDetails
+POST {{hostname}}/api/v1/conversions/convert
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "value": 1,
+  "fromUnit": "parsec",
+  "toUnit": "m"
+}

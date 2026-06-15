@@ -1,0 +1,32 @@
+## Visual Studio / .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+.vscode/
+*.swp
+*.tmp
+
+## Test results
+[Tt]est[Rr]esult*/
+*.coverage
+*.coveragexml
+coverage/
+
+## Logs
+logs/
+*.log
+
+## Build artifacts
+artifacts/
+publish/

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>UnitConversion.Domain</RootNamespace>
+    <AssemblyName>UnitConversion.Domain</AssemblyName>
+  </PropertyGroup>
+
+</Project>
